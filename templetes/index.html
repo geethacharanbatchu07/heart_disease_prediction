@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Predictor</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f4f4; }
+        .container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,.1); max-width: 600px; margin: auto; }
+        h1 { text-align: center; color: #333; }
+        form { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+        label { font-weight: bold; margin-bottom: 5px; display: block; }
+        input[type="number"] { width: calc(100% - 10px); padding: 8px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+        button { background-color: #4CAF50; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; grid-column: span 2; margin-top: 20px; }
+        button:hover { background-color: #45a049; }
+        .prediction { text-align: center; margin-top: 30px; padding: 15px; border: 1px solid #ccc; border-radius: 5px; background-color: #e9e9e9; font-size: 1.1em; color: #333; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Heart Disease Prediction</h1>
+        <form action="/predict" method="post">
+            <label for="age">Age:</label>
+            <input type="number" id="age" name="age" required step="any">
+
+            <label for="sex">Sex (0=female, 1=male):</label>
+            <input type="number" id="sex" name="sex" min="0" max="1" required step="1">
+
+            <label for="cp">Chest Pain Type (0-3):</label>
+            <input type="number" id="cp" name="cp" min="0" max="3" required step="1">
+
+            <label for="trestbps">Resting Blood Pressure (mm Hg):</label>
+            <input type="number" id="trestbps" name="trestbps" required step="any">
+
+            <label for="chol">Cholesterol (mg/dl):</label>
+            <input type="number" id="chol" name="chol" required step="any">
+
+            <label for="fbs">Fasting Blood Sugar > 120 mg/dl (0=no, 1=yes):</label>
+            <input type="number" id="fbs" name="fbs" min="0" max="1" required step="1">
+
+            <label for="restecg">Resting Electrocardiographic Results (0-2):</label>
+            <input type="number" id="restecg" name="restecg" min="0" max="2" required step="1">
+
+            <label for="thalach">Maximum Heart Rate Achieved:</label>
+            <input type="number" id="thalach" name="thalach" required step="any">
+
+            <label for="exang">Exercise Induced Angina (0=no, 1=yes):</label>
+            <input type="number" id="exang" name="exang" min="0" max="1" required step="1">
+
+            <label for="oldpeak">Oldpeak (ST depression induced by exercise relative to rest):</label>
+            <input type="number" id="oldpeak" name="oldpeak" required step="any">
+
+            <label for="slope">Slope of the peak exercise ST segment (0-2):</label>
+            <input type="number" id="slope" name="slope" min="0" max="2" required step="1">
+
+            <label for="ca">Number of major vessels (0-3) colored by flourosopy:</label>
+            <input type="number" id="ca" name="ca" min="0" max="3" required step="1">
+
+            <label for="thal">Thalassemia (1=normal, 2=fixed defect, 3=reversible defect):</label>
+            <input type="number" id="thal" name="thal" min="1" max="3" required step="1">
+
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if prediction_text %}
+            <div class="prediction">
+                {{ prediction_text }}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
